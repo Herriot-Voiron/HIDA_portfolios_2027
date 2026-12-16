@@ -36,6 +36,7 @@ textarea{min-height:5.2em;resize:vertical;field-sizing:content}::placeholder{col
 section{margin:2.2rem 0}.sep{border-top:1.5px solid var(--trait);padding-top:1.4rem}
 .alerte{background:var(--ocrec);border-left:5px solid var(--ocre);padding:.7rem 1rem;margin:1rem 0}.conseil{background:var(--mousse);padding:.7rem 1rem;margin:1rem 0}.alerte p,.conseil p{margin:.2rem 0}
 .ko{color:var(--ocre);font-weight:700}.ok{color:var(--foret2);font-weight:700}
+.ct{display:none}.etat span:not(.ct){display:block}
 .vh{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}.ret{margin:0 0 .3rem}
 nav.princ a{display:flex;gap:.45rem;align-items:center}nav.princ svg{flex:none}
 .tete{background:var(--foret);color:#fff;margin:-1.5rem calc(50% - 50vw) 0;padding:1.3rem 0 1.6rem}.tete .in{max-width:1080px;margin:auto;padding:0 1rem}.tete .jr{margin:0 0 .3rem;color:#CFE0D6}.tete .nx{margin:1rem 0 .4rem;font-weight:700;color:var(--or)}.b.o{background:var(--or);color:var(--encre);border-color:var(--or)}.b.o:hover{background:#F0CB71}.tete .b{min-height:50px;text-align:left}
@@ -88,6 +89,16 @@ nav.princ{position:fixed;bottom:0;left:0;right:0;z-index:25;background:var(--for
 main{padding-bottom:7rem}#toast{bottom:calc(5rem + env(safe-area-inset-bottom))}.b.s{min-height:44px}section{margin:1.8rem 0}.l>.b.p,.tete .b{width:100%}
 .jeu header,.jeu nav.princ{display:none}.jeu main{padding:0}.jeu .scene{margin:0!important;min-height:100dvh;padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom))}.jeu .scene .im{min-height:0}.jeu .scene .im img{max-height:calc(100dvh - 330px)}.jeu .scene .l{gap:.45rem}.jeu .scene .l .b{flex:1 1 auto}
 .mur .rail{display:grid;grid-template-columns:repeat(3,1fr);gap:0 .8rem;overflow:visible;padding:0 1rem}.acc{flex:none;min-width:0;margin-bottom:.8rem}.acc:before{height:14px}.cadre{height:104px;border-width:4px}.cadre.vide{font-size:.82rem;padding:.3rem}.cadre span{font-size:.82rem;padding:.2rem;overflow-wrap:anywhere}.acc b{font-size:.82rem}.acc em{font-size:.8rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mur{padding:0 0 .6rem}.mur .rail{border-top-width:4px;margin-top:0}}
+/* lisibilité sur téléphone : rien sous 15 px, texte courant à 19 px */
+@media(max-width:760px){html{font-size:112.5%}body{font-size:1.06rem;line-height:1.5}
+.lg{display:none!important}.ct{display:inline}
+small,.note,.cartel .src,.fic{font-size:.9rem}.b{font-size:1rem}.b.s{font-size:.95rem;min-height:46px}.etat{font-size:.84rem}.marque{font-size:1.12rem}
+input[type=text],input[type=date],textarea,select{font-size:1.06rem}.ck input{width:24px;height:24px}
+nav.princ a,nav.princ button{font-size:clamp(12px,3.9vw,15.5px);letter-spacing:-.02em;min-height:60px}nav.princ>div{grid-template-columns:1.1fr 1.22fr .8fr .72fr 1fr .85fr}nav.princ svg{width:26px;height:26px}main{padding-bottom:7.5rem}
+.sous{overflow:visible}.sous a{flex:1 1 auto;text-align:center;font-size:clamp(.82rem,4.5vw,1rem);padding:.65rem 0}th,td{font-size:clamp(.84rem,4.4vw,.95rem);padding:.6rem .2rem}.vig{font-size:.84rem}.niv label{font-size:1rem}#iat{font-size:.95rem;height:17rem}
+.mur .rail{grid-template-columns:1fr 1fr;gap:0 1rem}.cadre{height:132px}.cadre.vide,.cadre span{font-size:.98rem}.acc b{font-size:1rem}.acc em,.acc .mv{font-size:.92rem}.acc{margin-bottom:1.1rem}
+#fen{padding:1.1rem 1.1rem 0}.pied{gap:.4rem}.pied .b{font-size:clamp(.82rem,4.2vw,.95rem);padding:.4rem .15rem}.vue{font-size:1rem}.vue .cit{font-size:1.2rem}.vue .cadre{height:84px}.vue .acc:nth-child(3){display:none}.vue .cadre.vide,.vue .cadre span,.vue .acc b{font-size:.9rem;overflow-wrap:normal}
+.scene .l{font-size:1rem}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 @page{size:A4;margin:15mm}
 @media print{body{background:#fff;font-size:11pt;color:#000}header,nav,main,#toast,dialog{display:none!important}#print{display:block}#print h1{font-size:20pt}#print h2{font-size:14pt;margin:10mm 0 3mm;border-bottom:1pt solid #000}.pg{break-after:page}.pg:last-child{break-after:auto}.po{break-inside:avoid;margin:0 0 9mm}.po img{max-width:100%;max-height:95mm;display:block;margin-bottom:3mm}.cartel{box-shadow:none;border:.7pt solid #555;max-width:none}.cartel .src{color:#000}#print p{max-width:none;margin:1.5mm 0}.fi{break-inside:avoid;margin-bottom:7mm}}
@@ -189,9 +200,9 @@ Rappel : sur les diapositives remises au jury, je n'ai droit qu'à un titre bref
 ];
 
 const SUJETS = {
-  nature:  { nom: "Nature ?", long: "Objets et enjeux de l'histoire des arts : Nature ?", fichier: "Nature" },
-  paris:   { nom: "Paris, capitale des arts", long: "Arts, ville, politique et société : Paris, capitale des arts, première moitié du XXe siècle", fichier: "Paris" },
-  viollet: { nom: "Viollet-le-Duc", long: "Un artiste en son temps : Eugène Viollet-le-Duc (1814-1879)", fichier: "ViolletLeDuc" }
+  nature:  { nom: "Nature ?", court: "Nature ?", long: "Objets et enjeux de l'histoire des arts : Nature ?", fichier: "Nature" },
+  paris:   { nom: "Paris, capitale des arts", court: "Paris", long: "Arts, ville, politique et société : Paris, capitale des arts, première moitié du XXe siècle", fichier: "Paris" },
+  viollet: { nom: "Viollet-le-Duc", court: "Viollet", long: "Un artiste en son temps : Eugène Viollet-le-Duc (1814-1879)", fichier: "ViolletLeDuc" }
 };
 
 // Les six étapes du cours « Nature ? », d'après le Genially.
@@ -360,7 +371,7 @@ function etat(t) {
   else if (!S.maj) t = "Aucune saisie pour l'instant";
   else { const h = new Date(S.maj), j = S.copie ? Math.floor((Date.now() - new Date(S.copie)) / 864e5) : -1;
     t = "Enregistré à " + h.getHours() + " h " + String(h.getMinutes()).padStart(2, "0") + "\n" + (j < 0 ? "Pas encore de sauvegarde" : S.copie >= S.maj ? "Sauvegarde à jour" : j < 1 ? "Sauvegarde à refaire" : "Sauvegarde : il y a " + j + " j"); }
-  e.style.whiteSpace = "pre-line"; e.textContent = t; typo(e);
+  e.innerHTML = t.split("\n").map((x, k, l) => `<span class="${l.length > 1 ? "lg" : ""}">${x}</span>`).join("") + (t.includes("\n") ? `<span class="ct">${({ "Pas encore de sauvegarde": "Pas encore faite", "Sauvegarde à jour": "À jour", "Sauvegarde à refaire": "À refaire" })[t.split("\n")[1]] || "Il y a" + t.split("il y a")[1]}</span>` : ""); typo(e);
 }
 const lirePath = p => p.split(".").reduce((o, k) => o?.[k], S);
 function mettre(p, v) { const k = p.split("."), f = k.pop(); let o = S; for (const x of k) o = o[x] ??= {}; o[f] = v; change(); }
@@ -405,7 +416,7 @@ const bt = (a, t, c = "", x = "") => `<button type="button" class="b ${c}" data-
 const cartel = (o, src = true) => { const c = o.c, v = k => esc((c[k] || "").trim()); const l = [v("auteur") && `<b>${v("auteur")}</b>`, v("titre") && `<em>${v("titre")}</em>`, v("date"), v("tech"), v("dim"), v("lieu"), v("trace")].filter(Boolean);
   return `<div class="cartel">${l.length ? l.join("<br>") : "<span class=note>Le cartel s'affichera ici.</span>"}${src && o.src ? `<div class="src">Source : ${esc(o.src)}</div>` : ""}</div>`; };
 const image = (o, cl = "") => o.img ? `<img class="${cl}" src="${o.img}" alt="${esc(nomOe(o))}">` : "";
-const sousNav = (i, v) => `<nav class="sous" aria-label="Parties du portfolio">${[["prob", "Problématique"], ["oeuvres", "Œuvres"], ["expose", "Fil de l'exposé"], ["entretien", "Entretien"]].map(x => `<a href="#/p/${i}/${x[0]}" ${x[0] === v ? 'aria-current="page"' : ""}>${x[1]}</a>`).join("")}</nav>`;
+const sousNav = (i, v) => `<nav class="sous" aria-label="Parties du portfolio">${[["prob", "Problématique", "Question"], ["oeuvres", "Œuvres", "Œuvres"], ["expose", "Fil de l'exposé", "Exposé"], ["entretien", "Entretien", "Entretien"]].map(x => `<a href="#/p/${i}/${x[0]}" ${x[0] === v ? 'aria-current="page"' : ""}><span class="lg">${x[1]}</span><span class="ct">${x[2]}</span></a>`).join("")}</nav>`;
 
 /* ── Le mur d'accrochage ── */
 function mur(i) {
@@ -527,7 +538,7 @@ const quatre = p => zone(p + ".moment", "Un moment précis", { aide: "Ce que j'a
 /* ── Choix et vérifications ── */
 V.choix = () => { const t = IDS.map(suivi), last = i => S.seances.filter(s => s.pid === i).at(-1);
   return `<h1>Choisir mes deux portfolios</h1><p>Le jour de l'oral, tu tires au sort l'un des deux. Choisis ceux que tu peux défendre tous les deux. Tu peux changer d'avis jusqu'à la remise de la clé USB : le troisième reste ici.</p>
-  <div class="tw"><table><thead><tr><th></th>${IDS.map(i => `<th>${SUJETS[i].nom}</th>`).join("")}</tr></thead><tbody>${t[0].map((l, k) => `<tr><td>${l[0].replace(/ \(.*/, "")}</td>${IDS.map((i, j) => `<td class="${t[j][k][1] ? "ok" : "ko"}">${t[j][k][1] ? "Oui" : "Non"}</td>`).join("")}</tr>`).join("")}<tr><td>Dernier oral</td>${IDS.map(i => `<td>${last(i) ? frDate(last(i).date) : "Aucun"}</td>`).join("")}</tr><tr><td><b>Je présente</b></td>${IDS.map(i => `<td><label class="ck" style="margin:0"><input type="checkbox" data-duo="${i}" ${S.duo.includes(i) ? "checked" : ""} aria-label="Présenter ${SUJETS[i].nom}"><span>${S.duo.includes(i) ? "Choisi" : "Choisir"}</span></label></td>`).join("")}</tr></tbody></table></div>
+  <div class="tw"><table><thead><tr><th></th>${IDS.map(i => `<th><span class="lg">${SUJETS[i].nom}</span><span class="ct">${SUJETS[i].court}</span></th>`).join("")}</tr></thead><tbody>${t[0].map((l, k) => `<tr><td>${l[0].replace(/ \(.*/, "")}</td>${IDS.map((i, j) => `<td class="${t[j][k][1] ? "ok" : "ko"}">${t[j][k][1] ? "Oui" : "Non"}</td>`).join("")}</tr>`).join("")}<tr><td>Dernier oral</td>${IDS.map(i => `<td>${last(i) ? frDate(last(i).date) : "Aucun"}</td>`).join("")}</tr><tr><td><b>Je présente</b></td>${IDS.map(i => `<td><label class="ck" style="margin:0"><input type="checkbox" data-duo="${i}" ${S.duo.includes(i) ? "checked" : ""} aria-label="Présenter ${SUJETS[i].nom}"><span>${S.duo.includes(i) ? "Choisi" : "Choisir"}</span></label></td>`).join("")}</tr></tbody></table></div>
   <div class="l">${S.duo.length === 2 ? '<a class="b p" href="#/verif">Vérifier mon dossier</a>' : `<p>${S.duo.length ? "Choisis encore un portfolio." : "Coche deux portfolios."}</p>`}</div>`; };
 const MANUEL = [["m1", "Mes deux portfolios ne contiennent aucun commentaire écrit, ni ma problématique : seulement un titre bref, les œuvres, leur cartel et les sources."], ["m8", "Dans Canva, j'ai exporté ces fichiers sans activer « Inclure les commentaires ». La version avec notes ne sert qu'à m'entraîner."], ["m2", "Mes fichiers s'ouvrent avec un logiciel courant, sur un autre ordinateur que le mien."], ["m3", "Les sons et les vidéos se lancent sans connexion Internet."], ["m4", "La clé USB ne contient que mes deux portfolios, clairement nommés."], ["m5", "J'ai gardé une copie de la clé pour le jour de l'oral."], ["m6", "J'ai imprimé mes deux portfolios, avec les cartels et les sources."], ["m7", "J'ai joint le document de synthèse de la classe, signé par le professeur et tamponné par le lycée."]];
 V.verif = () => { const d = S.duo.length ? S.duo : IDS.filter(i => P(i).oe.length), nm = t => t.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]/g, ""), f = i => (nm(S.nom).toUpperCase() || "NOM") + "_" + (nm(S.prenom) || "Prenom") + "_" + SUJETS[i].fichier;
@@ -545,7 +556,7 @@ const mmss = s => { const n = s < 0; s = Math.abs(Math.round(s)); return (n ? "+
 V.oral = () => {
   if (!T) { const pos = (S.duo.length === 2 ? S.duo : IDS).filter(i => P(i).oe.length);
     return `<h1>M'entraîner à l'oral</h1><p>Comme au bac : trente minutes, sans préparation et sans notes. Parle à voix haute, debout ou assis, devant quelqu'un si tu peux.</p>
-    ${pos.length ? `<div class="l">${bt("tirer", pos.length > 1 ? "Tirer un portfolio au sort" : "Commencer avec « " + SUJETS[pos[0]].nom + " »", "p")}</div>${pos.length > 1 ? `<p class="note">Ou choisir : ${pos.map(i => bt("choisir", SUJETS[i].nom, "s", `data-i="${i}"`)).join(" ")}</p>` : ""}` : `<p>Accroche au moins une œuvre dans un portfolio pour commencer.</p><a class="b" href="#/p/nature/oeuvres">Voir mes œuvres</a>`}
+    ${pos.length ? `<div class="l">${bt("tirer", pos.length > 1 ? "Tirer un portfolio au sort" : "Commencer avec « " + SUJETS[pos[0]].nom + " »", "p")}</div>${pos.length > 1 ? `<p style="margin-top:1.2rem">Ou choisir :</p><div class="l" style="margin-top:.3rem">${pos.map(i => bt("choisir", SUJETS[i].nom, "s", `data-i="${i}"`)).join("")}</div>` : ""}` : `<p>Accroche au moins une œuvre dans un portfolio pour commencer.</p><a class="b" href="#/p/nature/oeuvres">Voir mes œuvres</a>`}
     <section class="sep"><h2>M'entraîner avec une IA</h2><p>L'appli prépare le prompt : l'IA joue le jury, te contredit, ou relit ton diaporama Canva et tes notes.</p><a class="b" href="#/ia">Préparer un prompt</a></section>
     <section class="sep"><h2>Réviser avec des cartes</h2><p>Elles sont fabriquées à partir de ce que tu as écrit : cartels, liens, vocabulaire.</p><a class="b" href="#/cartes">Ouvrir mes cartes</a></section>
     ${S.seances.length ? `<section class="sep"><h2>Mes oraux</h2>${[...S.seances].reverse().map(s => `<div class="vers"><p><b>${frDate(s.date)}, ${SUJETS[s.pid].nom}</b></p><p class="note">Exposé : ${mmss(+s.expo || 0)}</p>${GRILLE.map((g, k) => `<p>${g.nom} : <b>${NIVEAUX[s.niv[k]] || ""}</b></p>`).join("")}${s.travail ? `<p class="note">À travailler : ${esc(s.travail)}</p>` : ""}</div>`).join("")}</section>` : ""}`; }
